@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validação de Carteirinha</title>
+    <style>
+        body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; display: flex; justify-content: center; padding: 20px; background-color: #fff; }
+        .container { max-width: 400px; width: 100%; text-align: center; color: #1a1a1a; }
+        h3 { font-weight: normal; color: #333; margin-bottom: 30px; font-size: 1.1em; }
+        .label { font-size: 0.85em; color: #666; margin-bottom: 5px; }
+        .info-destaque { color: #000080; font-size: 1.7em; font-weight: bold; text-transform: uppercase; margin-bottom: 30px; line-height: 1.1; }
+        .info-comum { font-weight: bold; font-size: 1.05em; margin-bottom: 30px; }
+        .logo { width: 130px; margin: 20px 0; }
+        .footer-info { font-size: 0.8em; color: #555; margin-top: 25px; }
+        hr { border: 0; border-top: 1px solid #eee; margin: 40px 0 20px; }
+        .copyright { font-size: 0.8em; color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Validação da Carteirinha Estudantil</h3>
+        
+        <p class="label">Aluno(a)</p>
+        <div class="info-destaque">LAILA CRISTHINA CORRÊA</div>
+        
+        <p class="label">Curso</p>
+        <div class="info-comum">DIREITO</div>
+        
+        <div class="info-comum" style="margin-top: -10px;">31/03/2027</div>
+        
+        <img src="https://upload.wikimedia.org/wikipedia/pt/thumb/b/b2/Logo_PUC_Campinas.png/300px-Logo_PUC_Campinas.png" class="logo" alt="PUC Campinas">
+        
+        <p class="footer-info">Consulta feita: <span id="data-hora"></span></p>
+        
+        <hr>
+        <p class="copyright">© - PUC Campinas</p>
+    </div>
+
+    <script>
+        function atualizarData() {
+            const agora = new Date();
+            const dia = String(agora.getDate()).padStart(2, '0');
+            const mes = String(agora.getMonth() + 1).padStart(2, '0');
+            const ano = agora.getFullYear();
+            const hora = String(agora.getHours()).padStart(2, '0');
+            const minuto = String(agora.getMinutes()).padStart(2, '0');
+            const segundo = String(agora.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('data-hora').innerText = dia + '/' + mes + '/' + ano + ' ' + hora + ':' + minuto + ':' + segundo;
+        }
+        atualizarData();
+    </script>
+</body>
+</html>
